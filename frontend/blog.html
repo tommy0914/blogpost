@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Blog Posts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>All Blog Posts</h1>
+    <p>Read the latest from our writers!</p>
+    <nav>
+      <a href="index.html">Write Post</a> |
+      <a href="blog.html">View Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="posts" class="posts-section"></section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Blog. All rights reserved.</p>
+  </footer>
+
+  <script src="blog.js"></script>
+  <script>
+    // Assuming posts is an array of post objects available in this scope
+    const posts = [
+      {
+        title: 'First Post',
+        image: 'image1.jpg',
+        content: 'This is the content of the first post.'
+      },
+      {
+        title: 'Second Post',
+        image: 'image2.jpg',
+        content: 'This is the content of the second post.'
+      }
+      // Add more posts as needed
+    ];
+
+    const postsDiv = document.getElementById('posts');
+    posts.forEach(post => {
+      const div = document.createElement('div');
+      div.className = 'post';
+      div.innerHTML = `
+        <h2>${post.title}</h2>
+        ${post.image ? `<img src="${post.image}" alt="Post image" class="post-image" />` : ''}
+        <p>${post.content}</p>
+      `;
+      postsDiv.appendChild(div);
+    });
+  </script>
+</body>
+</html>
